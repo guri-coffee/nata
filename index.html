@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>七人の騎兵隊 — ローテーションバトル</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- タイトル画面 -->
+    <section id="screen-title" class="screen active">
+      <div class="title-box">
+        <p class="title-sub">回転する隊列、七人の絆</p>
+        <h1 class="title-main">七人の騎兵隊</h1>
+        <p class="title-desc">
+          王国初の混成部隊を率い、5つの戦場を勝ち抜け。<br>
+          隊長たるあなたの指示はただひとつ――<br>
+          <strong>「隊列を回すか、回さぬか」</strong>
+        </p>
+        <button id="btn-start" class="btn btn-primary">出陣する</button>
+        <details class="howto">
+          <summary>遊び方</summary>
+          <ul>
+            <li>7人の隊員を前列・中列・後列 (3列×4マス) に配置します。</li>
+            <li>戦闘中の指示は毎ターン「回転」か「維持」のみ。回転すると前列→後列、中列→前列、後列→中列に隊列が循環します。</li>
+            <li>各隊員は「職業 × いま居る列」で行動が自動で決まります。</li>
+            <li>後列にいる隊員は毎ターンHPが回復。傷ついた前衛を後ろへ回して休ませるのが勝利の鍵。</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- 編成画面 -->
+    <section id="screen-formation" class="screen">
+      <h2 id="formation-title">出撃前の編成</h2>
+      <p class="hint">マスをクリックで選択 → 別のマスをクリックで入れ替え。全員の配置を決めたら出撃。</p>
+      <div class="formation-wrap">
+        <div><div id="formation-grid" class="grid ally-grid"></div><div class="row-labels"><span>後列</span><span>中列</span><span>前列</span></div></div>
+        <div id="unit-info" class="unit-info"><p>隊員を選択すると詳細が表示されます。</p></div>
+      </div>
+      <div class="actions">
+        <button id="btn-deploy" class="btn btn-primary">出撃!</button>
+      </div>
+    </section>
+
+    <!-- 戦闘画面 -->
+    <section id="screen-battle" class="screen">
+      <div class="battle-header">
+        <h2 id="battle-title"></h2>
+        <span id="battle-turn" class="turn-badge"></span>
+      </div>
+      <div class="battlefield">
+        <div class="side">
+          <h3>騎兵隊</h3>
+          <div id="ally-grid" class="grid ally-grid"></div><div class="row-labels"><span>後列</span><span>中列</span><span>前列</span></div>
+        </div>
+        <div class="vs">⚔</div>
+        <div class="side">
+          <h3 id="enemy-label">敵部隊</h3>
+          <div id="enemy-grid" class="grid enemy-grid"></div><div class="row-labels"><span>前列</span><span>中列</span><span>後列</span></div>
+        </div>
+      </div>
+      <div class="actions" id="battle-actions">
+        <button id="btn-hold" class="btn">隊列を維持</button>
+        <button id="btn-rotate" class="btn btn-primary">隊列を回転!</button>
+      </div>
+      <div id="battle-log" class="log"></div>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="screen-result" class="screen">
+      <div class="title-box">
+        <h2 id="result-title"></h2>
+        <p id="result-desc"></p>
+        <button id="btn-next" class="btn btn-primary"></button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

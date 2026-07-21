@@ -1,0 +1,182 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #141821;
+  --panel: #1e2433;
+  --panel-2: #262e42;
+  --line: #3a445e;
+  --text: #e8e6df;
+  --muted: #9aa3b8;
+  --gold: #d9b45b;
+  --ally: #5b9bd9;
+  --enemy: #d95b6a;
+  --hp: #6fc276;
+  --hp-low: #d9815b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  min-height: 100vh;
+}
+
+#app { max-width: 980px; margin: 0 auto; padding: 16px; }
+
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ---- タイトル ---- */
+.title-box {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-top: 40px;
+}
+.title-sub { color: var(--muted); letter-spacing: 0.3em; margin-bottom: 8px; }
+.title-main {
+  font-size: 3rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 12px rgba(217, 180, 91, 0.35);
+}
+.title-desc { color: var(--muted); line-height: 1.9; margin-bottom: 28px; }
+.title-desc strong { color: var(--gold); }
+
+.howto {
+  margin: 28px auto 0;
+  max-width: 560px;
+  text-align: left;
+  color: var(--muted);
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.howto summary { cursor: pointer; color: var(--text); }
+.howto ul { margin: 10px 0 4px 20px; line-height: 1.8; }
+
+/* ---- ボタン ---- */
+.btn {
+  font-size: 1rem;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.08s, filter 0.15s;
+}
+.btn:hover { filter: brightness(1.2); }
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: linear-gradient(180deg, #b8964a, #8a6f33);
+  border-color: var(--gold);
+  color: #fff8e6;
+  font-weight: bold;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.actions { display: flex; gap: 16px; justify-content: center; margin: 18px 0; }
+.hint { color: var(--muted); text-align: center; margin: 10px 0 16px; }
+
+/* ---- グリッド ----
+   味方: 右側が前列 (敵に近い側)。敵: 左側が前列。 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 92px);
+  grid-template-rows: repeat(4, 92px);
+  gap: 6px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.cell {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+.cell.occupied { border-style: solid; background: var(--panel-2); cursor: pointer; }
+.ally-grid .cell.occupied { border-color: var(--ally); }
+.enemy-grid .cell.occupied { border-color: var(--enemy); cursor: default; }
+.cell.selected { outline: 3px solid var(--gold); }
+.cell.dead { opacity: 0.28; filter: grayscale(1); }
+
+.cell .u-icon { font-size: 1.7rem; line-height: 1.2; }
+.cell .u-name { color: var(--text); white-space: nowrap; }
+.cell .u-act { color: var(--muted); white-space: nowrap; }
+
+.hpbar {
+  width: 80%;
+  height: 6px;
+  background: #10131b;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 3px;
+}
+.hpbar > div { height: 100%; background: var(--hp); transition: width 0.25s; }
+.hpbar > div.low { background: var(--hp-low); }
+
+.row-labels { display: flex; justify-content: space-around; color: var(--muted); font-size: 0.75rem; margin-top: 4px; }
+
+/* ---- 編成 ---- */
+.formation-wrap { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+#screen-formation h2 { text-align: center; margin: 16px 0 4px; color: var(--gold); }
+.unit-info {
+  width: 280px;
+  min-height: 200px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+.unit-info h4 { color: var(--gold); margin-bottom: 6px; }
+.unit-info .muted { color: var(--muted); }
+.unit-info table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.82rem; }
+.unit-info td { padding: 2px 4px; border-bottom: 1px solid var(--line); }
+.unit-info td:first-child { color: var(--muted); white-space: nowrap; }
+
+/* ---- 戦闘 ---- */
+.battle-header { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
+.battle-header h2 { color: var(--gold); font-size: 1.3rem; }
+.turn-badge { background: var(--panel-2); border: 1px solid var(--line); padding: 4px 14px; border-radius: 999px; color: var(--muted); }
+
+.battlefield { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.battlefield .side h3 { text-align: center; margin-bottom: 6px; font-size: 0.95rem; color: var(--muted); }
+.vs { font-size: 2rem; color: var(--gold); }
+
+.log {
+  margin-top: 14px;
+  background: #10131b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  height: 190px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.log .turn-head { color: var(--gold); }
+.log .latest { color: var(--text); }
+
+#screen-result .title-box h2 { font-size: 2.2rem; color: var(--gold); margin-bottom: 14px; }
+#screen-result p { color: var(--muted); line-height: 1.9; margin-bottom: 24px; }
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(4, 64px); }
+  .cell .u-name, .cell .u-act { display: none; }
+  .cell .u-icon { font-size: 1.3rem; }
+}
