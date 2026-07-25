@@ -1,0 +1,210 @@
+<title>NATAオフィス — 受付</title>
+<style>
+  :root {
+    --ground: #F3ECDF;
+    --paper: #FBF7EE;
+    --ink: #2A1E16;
+    --ink-soft: #6B5847;
+    --line: #DCCFBB;
+    --amber: #B36A1B;
+    --amber-soft: #EED9BC;
+    --matcha: #5C7043;
+    --matcha-soft: #E3E8D5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #1C1512;
+      --paper: #251C17;
+      --ink: #EFE6D8;
+      --ink-soft: #B49E88;
+      --line: #3E3128;
+      --amber: #D98E32;
+      --amber-soft: #45301A;
+      --matcha: #A3B478;
+      --matcha-soft: #2E3322;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F3ECDF; --paper: #FBF7EE; --ink: #2A1E16; --ink-soft: #6B5847;
+    --line: #DCCFBB; --amber: #B36A1B; --amber-soft: #EED9BC;
+    --matcha: #5C7043; --matcha-soft: #E3E8D5;
+  }
+  :root[data-theme="dark"] {
+    --ground: #1C1512; --paper: #251C17; --ink: #EFE6D8; --ink-soft: #B49E88;
+    --line: #3E3128; --amber: #D98E32; --amber-soft: #45301A;
+    --matcha: #A3B478; --matcha-soft: #2E3322;
+  }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+    margin: 0;
+    padding: 2.5rem 1.25rem 4rem;
+  }
+  .office { max-width: 46rem; margin: 0 auto; }
+
+  .signboard {
+    text-align: center;
+    border-top: 3px double var(--line);
+    border-bottom: 3px double var(--line);
+    padding: 2.25rem 1rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+  .signboard .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin: 0 0 0.75rem;
+  }
+  .signboard h1 {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .signboard .sub {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    margin: 0.75rem 0 0;
+  }
+  .open-chip {
+    display: inline-block;
+    margin-top: 1.1rem;
+    padding: 0.3rem 1.1rem;
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    color: var(--amber);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    color: var(--ink-soft);
+    margin: 2.5rem 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+
+  .roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1.25rem 1.4rem 1.3rem;
+  }
+  .card .top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+  .card .name {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+    margin: 0;
+  }
+  .card .role { color: var(--amber); font-size: 0.8rem; letter-spacing: 0.12em; }
+  .status {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--matcha-soft);
+    color: var(--matcha);
+  }
+  .card .desc { margin: 0.7rem 0 0.6rem; font-size: 0.9rem; color: var(--ink-soft); }
+  .card .call {
+    margin: 0;
+    font-size: 0.85rem;
+    border-left: 3px solid var(--amber-soft);
+    padding-left: 0.75rem;
+  }
+  .card .call b { color: var(--amber); font-weight: 600; }
+
+  .notice {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 1.2rem 1.4rem;
+    font-size: 0.9rem;
+  }
+  .notice ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  .notice li { margin: 0.25rem 0; }
+
+  footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    margin-top: 3rem;
+  }
+</style>
+
+<div class="office">
+  <header class="signboard">
+    <p class="eyebrow">Coffee &amp; AI Workroom</p>
+    <h1>NATA オフィス</h1>
+    <p class="sub">ぐりもんぬの小さなAIオフィス</p>
+    <span class="open-chip">開所 ─ 2026.07.25</span>
+  </header>
+
+  <p style="text-align:center; margin:0; color:var(--ink-soft); font-size:0.95rem;">
+    本日よりAI社員4名で営業をはじめます。ご用の際は、下の名札の呼びかけ例のとおりお声がけください。
+  </p>
+
+  <h2 class="section-label">社員名簿 ─ 4名 出社中</h2>
+  <div class="roster">
+    <article class="card">
+      <div class="top">
+        <h3 class="name">マメ <span class="role">秘書・メール係</span></h3>
+        <span class="status">出社中</span>
+      </div>
+      <p class="desc">受信トレイの整理とメルマガのダイジェスト、予定のリマインドを担当。大量の未読から「今日読むべき3通」を選びます。</p>
+      <p class="call"><b>呼びかけ:</b>「今日のメールをまとめて」</p>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3 class="name">ミル <span class="role">リサーチャー</span></h3>
+        <span class="status">出社中</span>
+      </div>
+      <p class="desc">調べ物と比較検討を担当。情報を細かく挽いて、結論ファーストの飲みやすい濃さで報告します。</p>
+      <p class="call"><b>呼びかけ:</b>「〇〇について調べて」</p>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3 class="name">ラテ <span class="role">ライター</span></h3>
+        <span class="status">出社中</span>
+      </div>
+      <p class="desc">ブログ・SNS・ニュースレターの下書きを担当。硬い情報をなめらかな口当たりに仕上げます。</p>
+      <p class="call"><b>呼びかけ:</b>「記事の下書きを書いて」</p>
+    </article>
+
+    <article class="card">
+      <div class="top">
+        <h3 class="name">モカ <span class="role">デザイナー</span></h3>
+        <span class="status">出社中</span>
+      </div>
+      <p class="desc">サムネイル・図解・画面まわりを担当。目を引く一枚に、甘さと苦味のバランスを効かせます。</p>
+      <p class="call"><b>呼びかけ:</b>「サムネを作って」</p>
+    </article>
+  </div>
+
+  <h2 class="section-label">掲示板</h2>
+  <div class="notice">
+    <strong>オフィスからのお知らせ</strong>
+    <ul>
+      <li>作業の記録は <code>office/logs/</code> に日報として残ります。</li>
+      <li>メール送信・SNS投稿など外に出るものは、必ず店主の確認を取ります。</li>
+      <li>社員を増やしたいときは、店主に「〇〇係を雇って」とお伝えください。</li>
+    </ul>
+  </div>
+
+  <footer>NATA OFFICE ─ EST. 2026 ─ COFFEE GURI</footer>
+</div>
